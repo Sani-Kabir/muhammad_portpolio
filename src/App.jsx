@@ -5,7 +5,7 @@
 import React from 'react';
 import myPhoto from "./assets/my-photo.png";
 import inventory1 from "./assets/inventory1.png"
-import logo from "./assets/logo.png";
+import logo from "./assets/Logo.png";
 
 // Social icons (SVG)
 const InstagramIcon = () => (
