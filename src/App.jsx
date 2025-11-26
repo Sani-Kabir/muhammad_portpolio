@@ -32,7 +32,7 @@ const XIcon = () => (
 
 export default function App() {
   const whatsappLink = `https://wa.me/2347035718207?text=${encodeURIComponent(
-    'Hello Mairoba Tech Solutions, I\'m interested in your service . Please contact me.'
+    'Hello Muhammad Tech Solutions, I\'m interested in your service . Please contact me.'
   )}`;
 
   const socialLinks = {
@@ -70,7 +70,7 @@ export default function App() {
            className="w-50 h-20 rounded-lg object-cover"
 />
           <div>
-            <h1 className="text-xl font-semibold">Mairoba Tech Solutions</h1>
+            <h1 className="text-xl font-semibold">Muhammad Tech Solutions</h1>
             <p className="text-sm text-gray-200">Computer Scientist / Web & Mobile Developer</p>
           </div>
         </div>
