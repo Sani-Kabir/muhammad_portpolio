@@ -1,253 +1,824 @@
-// App.jsx
-// Mairoba Tech Solutions - React + Tailwind single-file app component
-// Replace your project's src/App.jsx (or src/App.js) with this content.
+import { useState } from "react";
+import "./App.css";
 
-import React from 'react';
 import myPhoto from "./assets/my-photo.png";
-import inventory1 from "./assets/inventory1.png"
+import stockflowImg from "./assets/stockflow-dashboard.png";
 import logo from "./assets/logo.png";
 
-// Social icons (SVG)
-const InstagramIcon = () => (
-  <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2"
-    viewBox="0 0 24 24">
-    <path d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5z"/>
-    <circle cx="12" cy="12" r="3"/>
-    <circle cx="17" cy="7" r="1"/>
-  </svg>
-);
+const whatsappLink = `https://wa.me/2347035718207?text=${encodeURIComponent(
+  "Hello Sani, I found your portfolio and I'm interested in your software services."
+)}`;
 
-const TiktokIcon = () => (
-  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-    <path d="M16 1c1 3 3 5 6 5v4c-3 0-5-1-6-3v8a7 7 0 11-7-7h2v4a3 3 0 103 3V1z"/>
-  </svg>
-);
-
-const XIcon = () => (
-  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-    <path d="M4 4l16 16M20 4L4 20"/>
-  </svg>
-);
-
-
-export default function App() {
-  const whatsappLink = `https://wa.me/2347035718207?text=${encodeURIComponent(
-    'Hello Muhammad Tech Solutions, I\'m interested in your service . Please contact me.'
-  )}`;
-
-  const socialLinks = {
+const socialLinks = {
   instagram: "https://instagram.com/_being_skg",
   tiktok: "https://tiktok.com/@being_skg_",
-  x: "https://x.com/sanikabirgambo2"
+  x: "https://x.com/sanikabirgambo2",
+  github: "https://github.com/Sani-Kabir",
 };
 
+const technologies = [
+  "React",
+  "JavaScript",
+  "Python",
+  "Flask",
+  "Supabase",
+  "PostgreSQL",
+  "Tailwind CSS",
+  "Git & GitHub",
+  "Vite",
+  "Machine Learning",
+];
 
-  const projects = [
-    {
-      title: 'Event Management System (EMS)',
-      desc: 'Fullstack EMS with registration, notifications, and attendee management. Built with Flask + JS.',
-      tags: ['Flask', 'SQLite', 'JavaScript']
-    },
-    {
-      title: 'Inventory Management App',
-      desc: 'Ready-to-install inventory app for shops, supermarkets and pharmacies. Customizable and offline-capable.',
-      tags: ['React', 'IndexedDB', 'Electron (optional)']
-    },
-    {
-      title: 'Portfolio/Projects Hub',
-      desc: 'This portfolio (React + Tailwind). Clean, responsive and animated.',
-      tags: ['React', 'Tailwind']
-    }
-  ];
+const services = [
+  {
+    number: "01",
+    title: "Business Software",
+    description:
+      "Inventory, POS, customer management and other software solutions designed around real business operations.",
+  },
+  {
+    number: "02",
+    title: "Web Applications",
+    description:
+      "Modern, responsive web applications built with practical technologies and a focus on usability.",
+  },
+  {
+    number: "03",
+    title: "Custom Solutions",
+    description:
+      "Software designed specifically for organizations and businesses that need something beyond off-the-shelf tools.",
+  },
+];
+
+const projects = [
+  {
+    title: "Intelligent Event Management System",
+    category: "Web Application",
+    description:
+      "A full-stack event management platform with authentication, event browsing, registration, dashboards and notifications.",
+    technologies: ["Flask", "JavaScript", "SQLite"],
+  },
+  {
+    title: "Machine Learning Projects",
+    category: "AI & Data",
+    description:
+      "Practical machine learning projects exploring data analysis, prediction and intelligent data-driven systems.",
+    technologies: ["Python", "Machine Learning", "Data Analysis"],
+  },
+  {
+    title: "Inventory & POS Applications",
+    category: "Business Software",
+    description:
+      "Inventory and point-of-sale applications designed to help businesses manage products, customers, stock and sales.",
+    technologies: ["React", "Supabase", "PostgreSQL"],
+  },
+];
+
+function ArrowIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
+    </svg>
+  );
+}
+
+function ExternalIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M14 3h7v7" />
+      <path d="M10 14 21 3" />
+      <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
+    </svg>
+  );
+}
+
+function MenuIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4 6h16" />
+      <path d="M4 12h16" />
+      <path d="M4 18h16" />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M6 6l12 12" />
+      <path d="M18 6 6 18" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m5 12 4 4L19 6" />
+    </svg>
+  );
+}
+
+export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-900 via-purple-700 to-blue-500 text-gray-100 antialiased">
-      <header className="max-w-6xl mx-auto p-6 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <img 
-           src={logo} 
-           alt="Mairoba Tech Solutions Logo" 
-           className="w-50 h-20 rounded-lg object-cover"
-/>
-          <div>
-            <h1 className="text-xl font-semibold">Muhammad Tech Solutions</h1>
-            <p className="text-sm text-gray-200">Computer Scientist / Web & Mobile Developer</p>
-          </div>
-        </div>
-        <nav className="flex items-center gap-6">
-  <a href="#projects" className="text-sm glow-hover">Projects</a>
-  <a href="#inventory" className="text-sm glow-hover">Inventory App</a>
-  <a href="#contact" className="text-sm glow-hover">Contact</a>
-  <a
-    href={whatsappLink}
-    target="_blank"
-    rel="noreferrer"
-    className="ml-3 inline-block bg-white/10 px-4 py-2 rounded-lg text-sm font-medium backdrop-blur glow-hover"
-  >
-    WhatsApp
-  </a>
-</nav>
+    <div className="site-shell">
+      {/* =====================================================
+          NAVIGATION
+      ====================================================== */}
 
+      <header className="site-header">
+        <div className="container nav-container">
+          <a
+            href="#home"
+            className="brand"
+            onClick={closeMenu}
+          >
+            <div className="brand-logo">
+              <img
+                src={logo}
+                alt="Mairoba Tech Solutions"
+              />
+            </div>
+
+            <div className="brand-text">
+              <span className="brand-name">
+                Mairoba Tech Solutions
+              </span>
+
+              <span className="brand-role">
+                Software & Technology
+              </span>
+            </div>
+          </a>
+
+          <nav
+            className={`desktop-nav ${
+              menuOpen ? "mobile-nav-open" : ""
+            }`}
+            aria-label="Main navigation"
+          >
+            <a href="#work" onClick={closeMenu}>
+              Work
+            </a>
+
+            <a href="#services" onClick={closeMenu}>
+              Services
+            </a>
+
+            <a href="#about" onClick={closeMenu}>
+              About
+            </a>
+
+            <a href="#contact" onClick={closeMenu}>
+              Contact
+            </a>
+
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noreferrer"
+              className="nav-cta"
+              onClick={closeMenu}
+            >
+              Let's talk
+              <ArrowIcon />
+            </a>
+          </nav>
+
+          <button
+            type="button"
+            className="mobile-menu-button"
+            onClick={() => setMenuOpen((value) => !value)}
+            aria-label={
+              menuOpen ? "Close navigation" : "Open navigation"
+            }
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
       </header>
 
-      <main className="max-w-6xl mx-auto px-6 pb-20">
-        {/* Hero */}
-       <section className="grid md:grid-cols-2 gap-8 items-center mt-8 fade-in-up">
+      <main>
+        {/* =====================================================
+            HERO
+        ====================================================== */}
 
-          <div>
-            <h2 className="text-4xl md:text-5xl font-extrabold leading-tight neon-text">
-                    I build software that helps shops run better.
-            </h2>
-
-            <p className="mt-4 text-lg text-gray-200 max-w-xl">I’m Sani Kabir Gambo. I create web and mobile apps — including inventory systems you can install in your shop to track stock, sales and customers. Want it installed and customized? I handle delivery & installation.</p>
-
-            <div className="mt-6 flex gap-3">
-              <a href={whatsappLink} target="_blank" rel="noreferrer" className="inline-block bg-white text-indigo-700 px-5 py-3 rounded-lg font-semibold">Order Inventory App</a>
-              <a href="#projects" className="inline-block border border-white/20 px-5 py-3 rounded-lg">See Projects</a>
-            </div>
-
-            <div className="mt-8 grid grid-cols-2 gap-4 max-w-sm">
-              <div className="bg-white/5 p-4 rounded-lg">
-                <p className="text-sm">📱 Android-ready</p>
-                <p className="text-xs text-gray-200">Installable on shop devices</p>
+        <section id="home" className="hero-section">
+          <div className="container hero-grid">
+            <div className="hero-content">
+              <div className="eyebrow">
+                <span className="status-dot" />
+                Available for software projects
               </div>
-              <div className="bg-white/5 p-4 rounded-lg">
-                <p className="text-sm">⚡ Offline-capable</p>
-                <p className="text-xs text-gray-200">Works without constant internet</p>
+
+              <h1>
+                I build software that solves{" "}
+                <span>real business problems.</span>
+              </h1>
+
+              <p className="hero-description">
+                I'm Sani Kabir, a software engineer and
+                computer scientist focused on building
+                practical web applications, business
+                management systems and intelligent
+                software solutions.
+              </p>
+
+              <div className="hero-actions">
+                <a href="#work" className="button button-primary">
+                  Explore my work
+                  <ArrowIcon />
+                </a>
+
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="button button-secondary"
+                >
+                  Start a project
+                </a>
               </div>
-            </div>
-          </div>
 
-          <div className="flex justify-center">
-            <div className="w-full max-w-md bg-white/5 p-6 rounded-2xl backdrop-blur-lg">
-              <div className="h-56 bg-white/6 rounded-lg flex items-center justify-center text-sm"><div className="relative w-80 h-80 rounded-full ring-4 ring-cyan-400/70 shadow-[0_0_25px_#22d3ee] animate-pulse"><img src={myPhoto} className="w-full h-full object-cover rounded-full" /></div></div>
-             
-            </div>
-          </div>
-        </section>
-
-        {/* Projects */}
-        <section id="projects" className="mt-14">
-          <h3 className="text-2xl font-bold">Select Projects</h3>
-          <p className="text-gray-200 mt-2">Some highlighted work you can explore or order as a service.</p>
-
-          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((p) => (
-              <article key={p.title} className="bg-white/5 p-5 rounded-xl">
-                <h4 className="font-semibold text-lg">{p.title}</h4>
-                <p className="mt-2 text-sm text-gray-200">{p.desc}</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {p.tags.map((t) => (
-                    <span key={t} className="text-xs bg-white/6 px-2 py-1 rounded">{t}</span>
-                  ))}
+              <div className="hero-trust">
+                <div className="trust-item">
+                  <strong>Software</strong>
+                  <span>Built for real users</span>
                 </div>
-                <div className="mt-4 flex justify-center">
-                  <a href={whatsappLink} target="_blank" rel="noreferrer" className="text-sm px-3 py-2 bg-white/10 rounded">Order/Enquire</a>
-                  
+
+                <div className="trust-divider" />
+
+                <div className="trust-item">
+                  <strong>Business</strong>
+                  <span>Focused on practical results</span>
                 </div>
-              </article>
-            ))}
-          </div>
-        </section>
 
-        {/* Inventory App Spotlight */}
-        <section id="inventory" className="mt-14 bg-white/3 p-6 rounded-2xl">
-          <div className="md:flex gap-6">
-            <div className="md:flex-1">
-              <h3 className="text-2xl font-bold">Inventory Management App — Ready to Install</h3>
-              <p className="mt-3 text-gray-200">I build and deploy inventory systems for small shops, supermarkets, pharmacies and boutiques. The app includes:</p>
-              <ul className="mt-3 list-disc list-inside text-gray-200">
-                <li>Product & stock tracking</li>
-                <li>Sales & receipts</li>
-                <li>Low-stock alerts & simple reports</li>
-                <li>Offline mode and local backups</li>
-                <li>Installation & training at your shop (optional)</li>
-              </ul>
+                <div className="trust-divider" />
 
-              <div className="mt-6 flex gap-3">
-                <a href={whatsappLink} target="_blank" rel="noreferrer" className="bg-white text-indigo-700 px-5 py-3 rounded-lg font-semibold">Order & Install</a>
-                <a href="#contact" className="px-5 py-3 rounded-lg border border-white/20">Request Demo</a>
+                <div className="trust-item">
+                  <strong>Technology</strong>
+                  <span>Modern & scalable</span>
+                </div>
               </div>
             </div>
 
-            <div className="md:w-80 md:flex-shrink-0 mt-6 md:mt-0">
-              <div className="bg-white/6 p-4 rounded-lg">
-                
-                <img
-                 src={inventory1}
-                 alt="Inventory App Screenshot"
-                className="w-full h-40 object-cover rounded"
-/>
-                
+            <div className="hero-visual">
+              <div className="hero-card">
+                <div className="hero-card-top">
+                  <span>Software Engineer</span>
+                  <span className="hero-card-dot" />
+                </div>
+
+                <div className="portrait-frame">
+                  <img
+                    src={myPhoto}
+                    alt="Sani Kabir"
+                  />
+                </div>
+
+                <div className="hero-card-bottom">
+                  <div>
+                    <strong>Sani Kabir</strong>
+                    <span>Computer Scientist</span>
+                  </div>
+
+                  <div className="hero-card-mark">
+                    SK
+                  </div>
+                </div>
+              </div>
+
+              <div className="floating-card floating-card-one">
+                <span className="floating-icon">◈</span>
+                <div>
+                  <strong>Business Software</strong>
+                  <span>Built to solve problems</span>
+                </div>
+              </div>
+
+              <div className="floating-card floating-card-two">
+                <span className="floating-check">
+                  <CheckIcon />
+                </span>
+                <div>
+                  <strong>StockFlow 360</strong>
+                  <span>Multi-tenant SaaS</span>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Contact */}
-        <section id="contact" className="mt-14">
-          <h3 className="text-2xl font-bold">Contact</h3>
-          <p className="text-gray-200 mt-2">Ready to get your inventory app installed? Or want a custom web/mobile solution? Send me a message.</p>
+        {/* =====================================================
+            WHAT I BUILD
+        ====================================================== */}
 
-          <div className="mt-6 flex flex-col sm:flex-row gap-4">
-            <a href={whatsappLink} target="_blank" rel="noreferrer" className="inline-block bg-white px-5 py-3 rounded-lg text-indigo-700 font-semibold">Message on WhatsApp</a>
-            <a href="mailto:hello@kabirtech.example" className="inline-block border border-white/20 px-5 py-3 rounded-lg">Email: sanikabirgaambo@gmail.com</a>
+        <section className="capabilities-section">
+          <div className="container">
+            <div className="capabilities-grid">
+              <div className="capability-intro">
+                <span className="section-kicker">
+                  WHAT I BUILD
+                </span>
+
+                <h2>
+                  Technology should make work easier.
+                </h2>
+              </div>
+
+              <div className="capability-list">
+                <div className="capability-row">
+                  <span>01</span>
+                  <strong>Business Software</strong>
+                  <p>
+                    Inventory, POS, customer and business
+                    management systems.
+                  </p>
+                </div>
+
+                <div className="capability-row">
+                  <span>02</span>
+                  <strong>Web Applications</strong>
+                  <p>
+                    Modern applications designed for
+                    customers, teams and organizations.
+                  </p>
+                </div>
+
+                <div className="capability-row">
+                  <span>03</span>
+                  <strong>AI & Data</strong>
+                  <p>
+                    Intelligent and data-driven solutions
+                    built around useful information.
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
+        </section>
 
+        {/* =====================================================
+            FEATURED PROJECT
+        ====================================================== */}
 
+        <section id="work" className="featured-section">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <span className="section-kicker">
+                  FEATURED PROJECT
+                </span>
 
-{/* Social Media Section */}
-<div className="mt-10 fade-in-up">
-  <h4 className="text-xl font-semibold neon-text">Follow Me</h4>
-  <p className="text-gray-300 mt-1">Stay connected on social platforms</p>
+                <h2>
+                  StockFlow 360
+                </h2>
+              </div>
 
-  <div className="mt-4 flex flex-wrap gap-4">
-    
-    {/* Instagram */}
-    <a
-      href={socialLinks.instagram}
-      target="_blank"
-      rel="noreferrer"
-      className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-lg hover:bg-white/20 glow-hover"
-    >
-      <InstagramIcon />
-      Instagram
-    </a>
+              <p>
+                A complete multi-tenant inventory and
+                sales management platform built for
+                real businesses.
+              </p>
+            </div>
 
-    {/* TikTok */}
-    <a
-      href={socialLinks.tiktok}
-      target="_blank"
-      rel="noreferrer"
-      className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-lg hover:bg-white/20 glow-hover"
-    >
-      <TiktokIcon />
-      TikTok
-    </a>
+            <div className="featured-project">
+              <div className="featured-image">
+                <div className="browser-window">
+                  <div className="browser-bar">
+                    <div className="browser-dots">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
 
-    {/* X */}
-    <a
-      href={socialLinks.x}
-      target="_blank"
-      rel="noreferrer"
-      className="flex items-center gap-2 px-4 py-2 bg-white/10 rounded-lg hover:bg-white/20 glow-hover"
-    >
-      <XIcon />
-      X (Twitter)
-    </a>
+                    <div className="browser-address">
+                      stockflow 360
+                    </div>
+                  </div>
 
-  </div>
-</div>
+                  <img
+                    src={stockflowImg}
+                    alt="StockFlow 360 inventory management system"
+                  />
+                </div>
+              </div>
 
+              <div className="featured-content">
+                <span className="project-label">
+                  SaaS / BUSINESS SOFTWARE
+                </span>
 
+                <h3>
+                  One platform for running
+                  a retail business.
+                </h3>
 
+                <p>
+                  StockFlow 360 brings inventory,
+                  sales, customers, staff and
+                  business management together in
+                  one modern platform.
+                </p>
 
+                <div className="feature-list">
+                  <div>
+                    <CheckIcon />
+                    Multi-shop architecture
+                  </div>
 
+                  <div>
+                    <CheckIcon />
+                    Inventory & stock management
+                  </div>
 
+                  <div>
+                    <CheckIcon />
+                    Point of Sale & sales history
+                  </div>
 
-          <footer className="mt-8 text-sm text-gray-300">© {new Date().getFullYear()} Mairoba Tech Solutions — Computer Scientist / Web & Mobile Developer</footer>
+                  <div>
+                    <CheckIcon />
+                    Customer management
+                  </div>
+
+                  <div>
+                    <CheckIcon />
+                    Staff roles & permissions
+                  </div>
+
+                  <div>
+                    <CheckIcon />
+                    Platform administration
+                  </div>
+                </div>
+
+                <div className="technology-tags">
+                  <span>React</span>
+                  <span>Vite</span>
+                  <span>Supabase</span>
+                  <span>PostgreSQL</span>
+                  <span>Tailwind CSS</span>
+                </div>
+
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-link"
+                >
+                  Discuss StockFlow 360
+                  <ArrowIcon />
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* =====================================================
+            SERVICES
+        ====================================================== */}
+
+        <section
+          id="services"
+          className="services-section"
+        >
+          <div className="container">
+            <div className="section-heading narrow-heading">
+              <div>
+                <span className="section-kicker">
+                  SERVICES
+                </span>
+
+                <h2>
+                  Software built around your needs.
+                </h2>
+              </div>
+
+              <p>
+                I help businesses turn everyday
+                problems into practical software
+                solutions.
+              </p>
+            </div>
+
+            <div className="services-grid">
+              {services.map((service) => (
+                <article
+                  className="service-card"
+                  key={service.number}
+                >
+                  <span className="service-number">
+                    {service.number}
+                  </span>
+
+                  <h3>{service.title}</h3>
+
+                  <p>{service.description}</p>
+
+                  <a
+                    href={whatsappLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="card-link"
+                  >
+                    Discuss a project
+                    <ArrowIcon />
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* =====================================================
+            OTHER PROJECTS
+        ====================================================== */}
+
+        <section className="projects-section">
+          <div className="container">
+            <div className="section-heading">
+              <div>
+                <span className="section-kicker">
+                  SELECTED WORK
+                </span>
+
+                <h2>
+                  More things I've built.
+                </h2>
+              </div>
+
+              <p>
+                A selection of software and technical
+                projects from my development journey.
+              </p>
+            </div>
+
+            <div className="projects-grid">
+              {projects.map((project) => (
+                <article
+                  className="project-card"
+                  key={project.title}
+                >
+                  <div className="project-card-top">
+                    <span>{project.category}</span>
+
+                    <div className="project-arrow">
+                      <ArrowIcon />
+                    </div>
+                  </div>
+
+                  <h3>{project.title}</h3>
+
+                  <p>{project.description}</p>
+
+                  <div className="project-tags">
+                    {project.technologies.map(
+                      (technology) => (
+                        <span key={technology}>
+                          {technology}
+                        </span>
+                      )
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* =====================================================
+            ABOUT
+        ====================================================== */}
+
+        <section id="about" className="about-section">
+          <div className="container about-grid">
+            <div>
+              <span className="section-kicker">
+                ABOUT ME
+              </span>
+
+              <h2>
+                I care about building software
+                that is actually useful.
+              </h2>
+            </div>
+
+            <div className="about-content">
+              <p className="about-lead">
+                I'm a Computer Science graduate and
+                software developer interested in the
+                intersection of technology, business
+                and intelligent systems.
+              </p>
+
+              <p>
+                My work ranges from full-stack web
+                applications and business management
+                systems to machine learning projects.
+                I enjoy taking an idea, understanding
+                the problem behind it and turning it
+                into a working product.
+              </p>
+
+              <a
+                href={socialLinks.github}
+                target="_blank"
+                rel="noreferrer"
+                className="text-link"
+              >
+                View my GitHub
+                <ExternalIcon />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* =====================================================
+            TECHNOLOGIES
+        ====================================================== */}
+
+        <section className="technology-section">
+          <div className="container">
+            <div className="technology-header">
+              <span className="section-kicker">
+                TECHNOLOGIES
+              </span>
+
+              <h2>
+                Tools I use to turn ideas into software.
+              </h2>
+            </div>
+
+            <div className="technology-cloud">
+              {technologies.map((technology) => (
+                <span key={technology}>
+                  {technology}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* =====================================================
+            CONTACT
+        ====================================================== */}
+
+        <section id="contact" className="contact-section">
+          <div className="container">
+            <div className="contact-card">
+              <div>
+                <span className="section-kicker">
+                  HAVE A PROJECT?
+                </span>
+
+                <h2>
+                  Let's build something useful.
+                </h2>
+
+                <p>
+                  Have a business problem that
+                  software could solve? Let's talk
+                  about it.
+                </p>
+              </div>
+
+              <div className="contact-actions">
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="button button-light"
+                >
+                  WhatsApp me
+                  <ArrowIcon />
+                </a>
+
+                <a
+                  href="mailto:sanikabirgambo@gmail.com"
+                  className="button button-outline-light"
+                >
+                  Send an email
+                </a>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
+
+      {/* =====================================================
+          FOOTER
+      ====================================================== */}
+
+      <footer className="site-footer">
+        <div className="container footer-inner">
+          <div>
+            <strong>
+              Mairoba Tech Solutions
+            </strong>
+
+            <span>
+              Software • Business • Technology
+            </span>
+          </div>
+
+          <div className="social-links">
+            <a
+              href={socialLinks.github}
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub
+            </a>
+
+            <a
+              href={socialLinks.instagram}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Instagram
+            </a>
+
+            <a
+              href={socialLinks.tiktok}
+              target="_blank"
+              rel="noreferrer"
+            >
+              TikTok
+            </a>
+
+            <a
+              href={socialLinks.x}
+              target="_blank"
+              rel="noreferrer"
+            >
+              X
+            </a>
+          </div>
+
+          <span>
+            © {new Date().getFullYear()} Sani Kabir
+          </span>
+        </div>
+      </footer>
     </div>
   );
 }
